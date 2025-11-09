@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reclamos - Servicios de Agua y Luz</title>
+    <link rel="stylesheet" href="css/formulario.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="assets/LOGO.png" alt="Logo ERSEPT" class="logo">
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">INICIO</a>
+                <a href="#">INSTITUCIONAL</a>
+                <a href="#" class="active">USUARIOS</a>
+                <a href="#">NOVEDADES</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">INICIO</a>
+        <a href="#">INSTITUCIONAL</a>
+        <a href="#" class="active">USUARIOS</a>
+        <a href="#">NOVEDADES</a>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">Formulario de Reclamo</h1>
+
+        <div class="form-container">
+            <div id="alert" class="alert"></div>
+
+            <form id="reclamoForm">
+                <div class="form-group">
+                    <label>Número de Reclamo</label>
+                    <input type="text" id="numeroReclamo" readonly style="opacity: 0.6; cursor: not-allowed;">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>DNI <span class="required">*</span></label>
+                        <input type="text" id="dni" required maxlength="8" pattern="[0-9]{7,8}" placeholder="12345678">
+                        <div class="error-message" id="dniError">El DNI debe tener 7 u 8 dígitos numéricos</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono <span class="required">*</span></label>
+                        <input type="tel" id="telefono" required placeholder="Ejemplo: +1 300 400 5000">
+                        <div class="error-message" id="telefonoError">Ingrese un teléfono válido</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre Completo (Titular) <span class="required">*</span></label>
+                    <input type="text" id="nombreCompleto" required placeholder="Ejemplo: Juan Pérez" minlength="3">
+                    <div class="error-message" id="nombreError">El nombre debe tener al menos 3 caracteres</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Dirección de correo electrónico</label>
+                    <input type="email" id="correo" placeholder="Ej.: john@doe.com">
+                    <div class="error-message" id="correoError">Ingrese un correo electrónico válido</div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Localidad <span class="required">*</span></label>
+                        <select id="localidad" required>
+                            <option value="">Seleccione una localidad</option>
+                        </select>
+                        <div class="error-message" id="localidadError">Debe seleccionar una localidad</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dirección <span class="required">*</span></label>
+                        <input type="text" id="direccion" required placeholder="Ejemplo: Calle Enrique Gorriarán 43" minlength="5">
+                        <div class="error-message" id="direccionError">La dirección debe tener al menos 5 caracteres</div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Empresa Prestadora <span class="required">*</span></label>
+                        <select id="empresa" required>
+                            <option value="">Seleccione una empresa</option>
+                            <option value="EDETSA">EDETSA (Luz)</option>
+                            <option value="SAT">SAT (Agua)</option>
+                        </select>
+                        <div class="error-message" id="empresaError">Debe seleccionar una empresa</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Servicio <span class="required">*</span></label>
+                        <input type="text" id="numeroServicio" required placeholder="Número de cuenta/servicio" minlength="3">
+                        <div class="error-message" id="numeroServicioError">El número de servicio debe tener al menos 3 caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Declaración del Reclamo <span class="required">*</span></label>
+                    <textarea id="declaracion" required placeholder="Describa detalladamente su reclamo..." minlength="10"></textarea>
+                    <div class="error-message" id="declaracionError">La declaración debe tener al menos 10 caracteres</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Adjuntar Factura (opcional)</label>
+                    <div class="file-upload" onclick="document.getElementById('factura').click()">
+                        <input type="file" id="factura" accept="image/*">
+                        <div class="file-upload-label">
+                            📎 Haga clic para seleccionar una imagen
+                        </div>
+                        <div class="file-name" id="fileName"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    Enviar Reclamo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/formulario.js"></script>
+</body>
+</html>
