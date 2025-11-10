@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información Útil - ERSEPT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .tip-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tip-icon {
+            font-size: 2.5rem;
+            color: #2c5282;
+            margin-bottom: 1rem;
+        }
+        
+        .tip-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c5282;
+        }
+        
+        .tip-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-section {
+            margin-bottom: 4rem;
+        }
+        
+        .info-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        
+        .info-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c5282;
+        }
+        
+        .info-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .info-image {
+            text-align: center;
+        }
+        
+        .info-image img, .info-image video {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2c5282;
+            font-weight: bold;
+        }
+        
+        .instructivo-section {
+            background-color: #f1f5f9;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .instructivo-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .instructivo-icon {
+            font-size: 4rem;
+            color: #2c5282;
+            margin-bottom: 1.5rem;
+        }
+        
+        .instructivo-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c5282;
+        }
+        
+        .instructivo-content p {
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e53e3e;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+        
+        .pdf-link:hover {
+            background: #c53030;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+        
+        .tarifas-section {
+            background-color: #f1f5f9;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+        
+        .tarifas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .tarifa-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tarifa-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tarifa-logo {
+            max-width: 100%;
+            max-height: 400px;
+            width: auto;
+            height: auto;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .tarifa-card:hover .tarifa-logo {
+            transform: scale(1.02);
+        }
+        
+        .tarifa-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c5282;
+        }
+        
+        .tarifa-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .click-instruction {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2c5282;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .media-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .media-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: #c53030;
+            transform: scale(1.1);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .info-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .instructivo-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .media-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .tarifas-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .tarifa-logo {
+                max-height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .tarifa-logo {
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="assets/LOGO.png" alt="Logo ERSEPT" class="logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                    <li><a href="formulario-reclamos.html" class="reclamo-btn">Reclamos</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#nosotros">Nosotros</a></li>
+            <li><a href="index.html#servicios">Servicios</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a href="formulario-reclamos.html" class="reclamo-btn">Realizar Reclamo</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="Cuadro tarifario en pantalla completa">
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Información Útil para Usuarios - Oficina de Representantes de Usuarios</h2>
+            <p>Consejos, recursos y herramientas para optimizar tu consumo y conocer tus derechos como usuario de servicios públicos.</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Consejos para Mejorar tu Consumo</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Iluminación Eficiente</h3>
+                <p>Reemplaza tus bombillas tradicionales por LED, que consumen hasta un 80% menos de energía y tienen una vida útil más larga.</p>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Uso Racional del Agua</h3>
+                <p>Repara fugas rápidamente, cierra la llave mientras te cepillas los dientes y utiliza aireadores en grifos para reducir el caudal.</p>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <h3>Climatización Eficiente</h3>
+                <p>Configura tu termostato a 24°C en verano y 20°C en invierno. Cada grado adicional representa un 7% más de consumo.</p>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-plug"></i>
+                </div>
+                <h3>Evita el Consumo Fantasma</h3>
+                <p>Desconecta los electrodomésticos que no uses, ya que muchos continúan consumiendo energía en modo standby.</p>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-snowflake"></i>
+                </div>
+                <h3>Refrigeración Inteligente</h3>
+                <p>Mantén la puerta de la heladera cerrada, no introduzcas alimentos calientes y verifica que los burletes estén en buen estado.</p>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Electrodomésticos Eficientes</h3>
+                <p>Al comprar nuevos electrodomésticos, elige aquellos con etiqueta de eficiencia energética clase A o superior.</p>
+            </div>
+        </div>
+        
+        <div class="tarifas-section">
+            <div class="container">
+                <h2 class="section-title">Cuadros Tarifarios</h2>
+                <p class="text-center" style="margin-bottom: 2rem; font-size: 1.1rem;">Consulta las tarifas vigentes para los servicios regulados por el ERSEPT</p>
+                
+                <div class="tarifas-grid">
+                    <div class="tarifa-card" data-image="assets/cuadro-tarifarico-edet.png">
+                        <img src="assets/cuadro-tarifarico-edet.png" alt="Cuadro Tarifario EDET" class="tarifa-logo">
+                        <h3>EDET</h3>
+                        <p>Cuadro tarifario de energía eléctrica</p>
+                        <div class="click-instruction">
+                            <i class="fas fa-expand"></i>
+                            <span>Haz clic para ver en pantalla completa</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tarifa-card" data-image="assets/cuadro-tarifarico-sat.png">
+                        <img src="assets/cuadro-tarifarico-sat.png" alt="Cuadro Tarifario SAT" class="tarifa-logo">
+                        <h3>SAT</h3>
+                        <p>Cuadro tarifario de agua potable</p>
+                        <div class="click-instruction">
+                            <i class="fas fa-expand"></i>
+                            <span>Haz clic para ver en pantalla completa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2 class="section-title">Cómo el ERSEPT te Ayuda</h2>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Protección de tus Derechos</h3>
+                    <p>El ERSEPT actúa como mediador entre los usuarios y las empresas prestadoras de servicios, garantizando que se respeten tus derechos y que recibas un servicio de calidad.</p>
+                    <p>Nuestro organismo supervisa que las tarifas aplicadas sean justas y que los cortes de servicio se realicen únicamente cuando corresponda, previa notificación.</p>
+                    
+                    <h4>Beneficios para los usuarios:</h4>
+                    <ul class="benefits-list">
+                        <li>Asesoramiento gratuito sobre tus derechos como usuario</li>
+                        <li>Resolución de conflictos con las empresas prestadoras</li>
+                        <li>Información transparente sobre tarifas y regulaciones</li>
+                        <li>Control de la calidad de los servicios prestados</li>
+                        <li>Defensa ante cobros indebidos o excesivos</li>
+                    </ul>
+                </div>
+                <div class="info-image">
+                    <video controls style="width: 100%; border-radius: 10px;">
+                        <source src="assets/video.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+            </div>
+            
+            <div class="media-gallery">
+                <div class="media-item">
+                    <img src="assets/consumo.jpeg" alt="Consejos de consumo">
+                </div>
+                <div class="media-item">
+                    <img src="assets/ersept-ayuda1.jpeg" alt="ERSEPT ayudando a usuarios">
+                </div>
+                <div class="media-item">
+                    <img src="assets/ersept-ayuda2.jpeg" alt="Atención al usuario en ERSEPT">
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructivo-section">
+            <div class="instructivo-content">
+                <div class="instructivo-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3>Instructivo para Inscripción de Electrodependientes</h3>
+                <p>Si eres usuario electrodependiente por cuestiones de salud, puedes acceder a beneficios y protecciones especiales. Descarga nuestro instructivo completo con todos los pasos para realizar la inscripción correctamente.</p>
+                <a href="assets/electrodependientes.pdf" class="pdf-link" target="_blank">
+                    <i class="fas fa-download"></i>
+                    Descargar Instructivo (PDF)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ERSEPT</h3>
+                <p>Ente Regulador de Servicios Públicos de Tucumán. Protegiendo tus derechos como usuario desde 2008.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index.html#nosotros">Sobre Nosotros</a>
+                <a href="index.html#servicios">Servicios</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="formulario-reclamos.html">Realizar Reclamo</a>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <a href="#">Regulación Tarifaria</a>
+                <a href="#">Control de Calidad</a>
+                <a href="#">Atención al Usuario</a>
+                <a href="#">Normativas</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 ERSEPT - Ente Regulador de Servicios Públicos de Tucumán. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function animateTips() {
+                const tipCards = document.querySelectorAll('.tip-card');
+                
+                tipCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, 200 * index);
+                });
+            }
+            
+            function checkVisibility() {
+                const elements = document.querySelectorAll('.section-title, .info-text p, .info-image, .tarifa-card');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+                
+                const tipsSection = document.querySelector('.tips-grid');
+                if (tipsSection) {
+                    const sectionTop = tipsSection.getBoundingClientRect().top;
+                    if (sectionTop < window.innerHeight - 100) {
+                        animateTips();
+                    }
+                }
+            }
+            
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalImage = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+            const tarifaCards = document.querySelectorAll('.tarifa-card');
+            
+            tarifaCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const imageSrc = this.getAttribute('data-image');
+                    modalImage.src = imageSrc;
+                    modalOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeModal.addEventListener('click', function() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            window.addEventListener('load', checkVisibility);
+            window.addEventListener('scroll', checkVisibility);
+        });
+    </script>
+</body>
+</html>

@@ -6,6 +6,249 @@
     <title>ERSEPT - Ente Regulador de Servicios Públicos de Tucumán</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/main.css">
+    <style>
+        .audiencia-btn {
+            background: #2c5282;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 82, 130, 0.3);
+            margin-left: 1rem;
+        }
+
+        .audiencia-btn:hover {
+            background: #1a3a5f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(44, 82, 130, 0.4);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #e53e3e;
+        }
+
+        .form-title {
+            color: #2c5282;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5282;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #e53e3e;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .btn-submit {
+            background: #2c5282;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #1a3a5f;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+
+        .info-preview {
+            background-color: #f8f9fa;
+            padding: 5rem 0;
+        }
+
+        .info-preview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .info-preview-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c5282;
+        }
+
+        .info-preview-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .info-preview-text ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .info-preview-text li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-preview-text li i {
+            color: #2c5282;
+        }
+
+        .info-preview-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button.secondary {
+            background: #2c5282;
+        }
+
+        .cta-button.secondary:hover {
+            background: #1a3a5f;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .audiencia-btn {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            .info-preview-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header id="header">
@@ -18,8 +261,10 @@
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="informacion.html">Información Útil</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                     <li><a href="formulario-reclamos.html" class="reclamo-btn">Reclamos</a></li>
+                    <li><a href="#" class="audiencia-btn" id="openAudienciaModal">Audiencias Públicas</a></li>
                 </ul>
             </nav>
             <div class="hamburger" id="hamburger">
@@ -35,17 +280,81 @@
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#servicios">Servicios</a></li>
+            <li><a href="informacion.html">Información Útil</a></li>
             <li><a href="#contacto">Contacto</a></li>
             <li><a href="formulario-reclamos.html" class="reclamo-btn">Realizar Reclamo</a></li>
+            <li><a href="#" class="audiencia-btn" id="openAudienciaModalMobile">Audiencias Públicas</a></li>
         </ul>
     </div>
     <div class="overlay" id="overlay"></div>
+
+    <!-- Modal para Audiencias Públicas -->
+    <div class="modal-overlay" id="audienciaModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAudienciaModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="form-title">Solicitud para Audiencia Pública</h2>
+
+            <div id="audienciaAlert" class="alert"></div>
+
+            <form id="audienciaForm">
+                <div class="form-group">
+                    <label>Nombre Completo <span class="required">*</span></label>
+                    <input type="text" id="audienciaNombre" required placeholder="Ejemplo: Juan Pérez" minlength="3">
+                    <div class="error-message" id="nombreError">El nombre debe tener al menos 3 caracteres</div>
+                </div>
+
+                <div class="form-group">
+                    <label>DNI <span class="required">*</span></label>
+                    <input type="text" id="audienciaDNI" required maxlength="8" pattern="[0-9]{7,8}" placeholder="12345678">
+                    <div class="error-message" id="dniError">El DNI debe tener 7 u 8 dígitos numéricos</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico <span class="required">*</span></label>
+                    <input type="email" id="audienciaCorreo" required placeholder="ejemplo@correo.com">
+                    <div class="error-message" id="correoError">Ingrese un correo electrónico válido</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Organización y/o Particular <span class="required">*</span></label>
+                    <select id="audienciaTipo" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="particular">Particular</option>
+                        <option value="organizacion">Organización</option>
+                    </select>
+                    <div class="error-message" id="tipoError">Debe seleccionar una opción</div>
+                </div>
+
+                <div class="form-group" id="organizacionGroup">
+                    <label>Nombre de la Organización <span class="required" id="organizacionRequired" style="display: none;">*</span></label>
+                    <input type="text" id="audienciaOrganizacion" placeholder="Nombre de la organización">
+                    <div class="error-message" id="organizacionError">El nombre de la organización es obligatorio</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tema sobre el que desea intervenir <span class="required">*</span></label>
+                    <textarea id="audienciaTema" required placeholder="Describa el tema sobre el que desea intervenir en la audiencia pública..." minlength="10" rows="4"></textarea>
+                    <div class="error-message" id="temaError">El tema debe tener al menos 10 caracteres</div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitAudienciaBtn">
+                    Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
 
     <section class="hero" id="inicio">
         <div class="hero-content">
             <h2>Protegiendo tus derechos como usuario de servicios públicos</h2>
             <p>El ERSEPT vela por la calidad de los servicios de agua y energía eléctrica en la provincia de Tucumán, garantizando tus derechos como usuario.</p>
-            <a href="formulario-reclamos.html" class="cta-button">Realizar un Reclamo</a>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="formulario-reclamos.html" class="cta-button">Realizar un Reclamo</a>
+                <a href="#" class="cta-button secondary" id="openAudienciaHero">Solicitar Audiencia Pública</a>
+            </div>
         </div>
     </section>
 
@@ -116,6 +425,28 @@
         </div>
     </section>
 
+    <section class="info-preview">
+        <div class="container">
+            <h2 class="section-title">Información Útil para Usuarios</h2>
+            <div class="info-preview-content">
+                <div class="info-preview-text">
+                    <h3>Consejos y Recursos para Optimizar tu Consumo</h3>
+                    <p>Descubre cómo mejorar tu consumo de energía y agua, conoce tus derechos como usuario y accede a instructivos para trámites especiales como la inscripción de electrodependientes.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Consejos prácticos para ahorrar energía</li>
+                        <li><i class="fas fa-check-circle"></i> Recomendaciones para el uso eficiente del agua</li>
+                        <li><i class="fas fa-check-circle"></i> Información sobre tus derechos como usuario</li>
+                        <li><i class="fas fa-check-circle"></i> Instructivos para trámites especiales</li>
+                    </ul>
+                    <a href="informacion.html" class="cta-button secondary">Ver Información Completa</a>
+                </div>
+                <div class="info-preview-image">
+                    <img src="assets/ersept-ayuda1.jpeg" alt="Información útil para usuarios">
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="contact" id="contacto">
         <div class="container">
             <h2 class="section-title">Contacto</h2>
@@ -150,8 +481,10 @@
                 <a href="#inicio">Inicio</a>
                 <a href="#nosotros">Sobre Nosotros</a>
                 <a href="#servicios">Servicios</a>
+                <a href="informacion.html">Información Útil</a>
                 <a href="#contacto">Contacto</a>
                 <a href="formulario-reclamos.html">Realizar Reclamo</a>
+                <a href="#" id="openAudienciaFooter">Audiencias Públicas</a>
             </div>
             <div class="footer-section">
                 <h3>Servicios</h3>
@@ -167,5 +500,245 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://obxinmwtmexsvgdxavel.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ieGlubXd0bWV4c3ZnZHhhdmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI2NTc5OTIsImV4cCI6MjA3ODIzMzk5Mn0.ZTmoT6UIkTFljuVtZcm0VWfX4KpRHYNRIfW8Rq40YFc';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('audienciaModal');
+            const openButtons = [
+                document.getElementById('openAudienciaModal'),
+                document.getElementById('openAudienciaModalMobile'),
+                document.getElementById('openAudienciaHero'),
+                document.getElementById('openAudienciaFooter')
+            ];
+            const closeButton = document.getElementById('closeAudienciaModal');
+            const form = document.getElementById('audienciaForm');
+            const tipoSelect = document.getElementById('audienciaTipo');
+            const organizacionGroup = document.getElementById('organizacionGroup');
+            const organizacionRequired = document.getElementById('organizacionRequired');
+            const organizacionInput = document.getElementById('audienciaOrganizacion');
+
+            function openModal() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            openButtons.forEach(button => {
+                if (button) {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        openModal();
+                    });
+                }
+            });
+
+            closeButton.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Manejar cambio en el tipo de solicitante
+            tipoSelect.addEventListener('change', function() {
+                if (this.value === 'organizacion') {
+                    organizacionGroup.style.display = 'block';
+                    organizacionRequired.style.display = 'inline';
+                    organizacionInput.required = true;
+                } else {
+                    organizacionGroup.style.display = 'none';
+                    organizacionRequired.style.display = 'none';
+                    organizacionInput.required = false;
+                    organizacionInput.value = '';
+                    hideError('audienciaOrganizacion', 'organizacionError');
+                }
+            });
+
+            function validateDNI(dni) {
+                const dniRegex = /^[0-9]{7,8}$/;
+                return dniRegex.test(dni);
+            }
+
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function validateText(text, minLength) {
+                return text.trim().length >= minLength;
+            }
+
+            function showError(inputId, errorId, message) {
+                const input = document.getElementById(inputId);
+                const error = document.getElementById(errorId);
+                input.parentElement.classList.add('error');
+                error.textContent = message;
+                error.classList.add('show');
+            }
+
+            function hideError(inputId, errorId) {
+                const input = document.getElementById(inputId);
+                const error = document.getElementById(errorId);
+                input.parentElement.classList.remove('error');
+                error.classList.remove('show');
+            }
+
+            function showAlert(message, type) {
+                const alert = document.getElementById('audienciaAlert');
+                alert.textContent = message;
+                alert.className = `alert alert-${type}`;
+                alert.style.display = 'block';
+                
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 5000);
+            }
+
+            // Validación en tiempo real
+            document.getElementById('audienciaNombre').addEventListener('input', function() {
+                if (this.value && !validateText(this.value, 3)) {
+                    showError('audienciaNombre', 'nombreError', 'El nombre debe tener al menos 3 caracteres');
+                } else {
+                    hideError('audienciaNombre', 'nombreError');
+                }
+            });
+
+            document.getElementById('audienciaDNI').addEventListener('input', function() {
+                if (this.value && !validateDNI(this.value)) {
+                    showError('audienciaDNI', 'dniError', 'El DNI debe tener 7 u 8 dígitos numéricos');
+                } else {
+                    hideError('audienciaDNI', 'dniError');
+                }
+            });
+
+            document.getElementById('audienciaCorreo').addEventListener('input', function() {
+                if (this.value && !validateEmail(this.value)) {
+                    showError('audienciaCorreo', 'correoError', 'Ingrese un correo electrónico válido');
+                } else {
+                    hideError('audienciaCorreo', 'correoError');
+                }
+            });
+
+            document.getElementById('audienciaTipo').addEventListener('change', function() {
+                if (!this.value) {
+                    showError('audienciaTipo', 'tipoError', 'Debe seleccionar una opción');
+                } else {
+                    hideError('audienciaTipo', 'tipoError');
+                }
+            });
+
+            document.getElementById('audienciaOrganizacion').addEventListener('input', function() {
+                if (tipoSelect.value === 'organizacion' && this.value && !validateText(this.value, 2)) {
+                    showError('audienciaOrganizacion', 'organizacionError', 'El nombre de la organización debe tener al menos 2 caracteres');
+                } else {
+                    hideError('audienciaOrganizacion', 'organizacionError');
+                }
+            });
+
+            document.getElementById('audienciaTema').addEventListener('input', function() {
+                if (this.value && !validateText(this.value, 10)) {
+                    showError('audienciaTema', 'temaError', 'El tema debe tener al menos 10 caracteres');
+                } else {
+                    hideError('audienciaTema', 'temaError');
+                }
+            });
+
+            // Envío del formulario
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                let hasErrors = false;
+
+                const nombre = document.getElementById('audienciaNombre').value;
+                const dni = document.getElementById('audienciaDNI').value;
+                const correo = document.getElementById('audienciaCorreo').value;
+                const tipo = document.getElementById('audienciaTipo').value;
+                const organizacion = document.getElementById('audienciaOrganizacion').value;
+                const tema = document.getElementById('audienciaTema').value;
+
+                // Validaciones
+                if (!validateText(nombre, 3)) {
+                    showError('audienciaNombre', 'nombreError', 'El nombre debe tener al menos 3 caracteres');
+                    hasErrors = true;
+                }
+
+                if (!validateDNI(dni)) {
+                    showError('audienciaDNI', 'dniError', 'El DNI debe tener 7 u 8 dígitos numéricos');
+                    hasErrors = true;
+                }
+
+                if (!validateEmail(correo)) {
+                    showError('audienciaCorreo', 'correoError', 'Ingrese un correo electrónico válido');
+                    hasErrors = true;
+                }
+
+                if (!tipo) {
+                    showError('audienciaTipo', 'tipoError', 'Debe seleccionar una opción');
+                    hasErrors = true;
+                }
+
+                // Validación específica para organizaciones
+                if (tipo === 'organizacion' && !validateText(organizacion, 2)) {
+                    showError('audienciaOrganizacion', 'organizacionError', 'El nombre de la organización es obligatorio');
+                    hasErrors = true;
+                }
+
+                if (!validateText(tema, 10)) {
+                    showError('audienciaTema', 'temaError', 'El tema debe tener al menos 10 caracteres');
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    showAlert('Por favor, corrija los errores en el formulario antes de enviar', 'error');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitAudienciaBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+
+                try {
+                    const { data, error } = await supabase
+                        .from('audiencias_publicas')
+                        .insert([{
+                            nombre_completo: nombre,
+                            dni: dni,
+                            correo_electronico: correo,
+                            tipo: tipo,
+                            organizacion: tipo === 'organizacion' ? organizacion : null,
+                            tema: tema,
+                            fecha_solicitud: new Date().toISOString()
+                        }]);
+
+                    if (error) throw error;
+
+                    showAlert('¡Solicitud enviada exitosamente! Será contactado para coordinar la audiencia.', 'success');
+                    
+                    // Resetear formulario
+                    form.reset();
+                    organizacionGroup.style.display = 'none';
+                    organizacionRequired.style.display = 'none';
+                    organizacionInput.required = false;
+
+                } catch (error) {
+                    console.error('Error al enviar solicitud:', error);
+                    showAlert('Error al enviar la solicitud. Por favor, intente nuevamente.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar Solicitud';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
